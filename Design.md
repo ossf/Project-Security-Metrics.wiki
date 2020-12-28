@@ -109,4 +109,4 @@ The `properties` column is a JSON (technically `jsonb`) structure that can conta
 
 The dashboard application will use the open source version of Grafana. Anonymous viewer access will be enabled, and editor access will be available to members of the OpenSSF that will work on this project.
 
-An example of the dashboard is shown below:
+A development version of this application is currently available at: https://openssf-security-dashboard-dev1.westus2.cloudapp.azure.com/
