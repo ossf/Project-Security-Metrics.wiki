@@ -15,6 +15,7 @@ For the initial (MVP) release, the following collectors will be implemented:
 
 ### API Endpoint
 
+
 ### Database
 
 The database is a "plain" PostgreSQL database with a single table called `metrics`:
@@ -32,11 +33,11 @@ CREATE TABLE public.metrics
 )
 ```
 
-#### package_url
+#### Column: `package_url`
 
 The `package_url` column contains a valid [Package URL](https://github.com/package-url/purl-spec), such as `pkg:npm/left-pad` or `pkg:github/madler/zlib`. By convention, these Package URLs will be without a version.
 
-#### key
+#### Column: `key`
 
 The `key` column corresponds to the type of metric in this row. Currently used keys are:
 * `openssf.version` - A released version of a component (from libraries.io)
@@ -61,6 +62,18 @@ The `key` column corresponds to the type of metric in this row. Currently used k
 * `metrics.development.contributors.unique[365d]` - Number of unique code contributors in the past 365 days
 * `security-review` - Content of a security review
 * `openssf.bestpractice.raw.*` - Metrics coming from the OpenSSF Best Practices Criteria. The full list can be found in the [JSON output](https://bestpractices.coreinfrastructure.org/projects/1.json) of the Best Practices API](https://github.com/coreinfrastructure/best-practices-badge/blob/master/doc/api.md).
+
+#### Column: `value`
+
+The `value` column is `TEXT`, and contains the primary quality indicator for the corresponding `key`. 
+
+#### Column: `timestamp`
+
+The `timestamp` column should contain the most relevant date/time that the metric reflects.
+
+#### Column: `properties`
+
+The `properties` column is a JSON (technically `jsonb`) structure that can contain arbitrary data.
 
 
 The database w
