@@ -15,6 +15,14 @@ For the initial (MVP) release, the following collectors will be implemented:
 
 Source code for these collectors is available on [TBD](https://github.com), but will be run from a trusted virtual machine.
 
+#### OpenSSF Scorecard
+
+We'll use public data collected by the OpenSSF Scorecard project, refreshed periodically (daily? weekly?)
+
+#### Security Reviews
+
+We'll leverage the [Security Reviews](https://github.com/scovetta/Project-Security-Reviews) project, cloned and refreshed nightly.
+
 ### API Endpoint
 
 The API endpoint currently serves one purpose -- to abstract away database details from the collectors. One route is available, called `AddMetric`. It must be called (via POST) with JSON content that conforms to the following format:
